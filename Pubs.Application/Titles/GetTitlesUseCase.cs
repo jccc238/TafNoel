@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using Pubs.Domain.Entities;
 
 namespace Pubs.Application.Titles
 {
@@ -14,9 +15,9 @@ namespace Pubs.Application.Titles
        
         public async Task<IReadOnlyList<TitleDto>> ExecuteAsync(CancellationToken ct = default)
         {
-            var titles = await _repository.GetAllAsync(ct);
+            IReadOnlyList<Title> titles = await _repository.GetAllAsync(ct);
             List<TitleDto> result = new List<TitleDto>();
-            foreach (var title in titles)
+            foreach (Title title in titles)
             {
                 result.Add(TitleDto.FromDomain(title));
 

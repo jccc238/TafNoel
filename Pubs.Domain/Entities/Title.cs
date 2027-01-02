@@ -14,6 +14,15 @@ namespace Pubs.Domain.Entities
         private Title() { }
         public static Title Create (string id, string name, string type, decimal? price, DateTime publishedOn)
         {
+            if (string.IsNullOrWhiteSpace(id))
+            {
+                throw new ArgumentException("L'identifiant du livre est obligatoire.", nameof(id));
+            }
+
+            if (string.IsNullOrWhiteSpace(name))
+            {
+                throw new ArgumentException("Le titre du livre est obligatoire.", nameof(name));
+            }
             Title livre = new Title();
             livre.Id=id;
             livre.Name = name;

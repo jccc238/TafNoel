@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 using Pubs.Domain.Entities;
+using Pubs.Domain.Exceptions;
 
 
 namespace Pubs.Application.Titles
@@ -14,12 +15,19 @@ namespace Pubs.Application.Titles
         {
             _repository = repository;
         }
-        public async Task<TitleDto?> ExecuteAsync (string id, CancellationToken ct)
+        public async Task<TitleDto?> ExecuteAsync (string id, CancellationToken ct=default)
         {
+            if(string.IsNullOrWhiteSpace(id))
+            {
+                throw new ArgumentException("L'identifiant du livre est obligatoire.", nameof(id));
+            }
+
+
+
             Title? title = await _repository.GetByIdAsync(id, ct);
             if(title==null)
             {
-                return null;
+                throw new TitleNotFoundException(id);
 
             }
             TitleDto dto = new TitleDto(

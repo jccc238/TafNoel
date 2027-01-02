@@ -3,4 +3,5 @@
   <Project Path="Pubs.Application/Pubs.Application.csproj" />
   <Project Path="Pubs.Domain/Pubs.Domain.csproj" />
   <Project Path="Pubs.Infrastructure/Pubs.Infrastructure.csproj" />
+  <Project Path="Pubs.Tests/Pubs.Tests.csproj" Id="965df5ec-33bc-4569-88f4-b86c5875f7ca" />
 </Solution>

@@ -1,9 +1,11 @@
-﻿using System;
+﻿using Microsoft.Extensions.DependencyInjection;
+using Pubs.Application.Authors;
+using Pubs.Application.Titles;
+using Pubs.Application.Sales;
+using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Text;
-using Microsoft.Extensions.DependencyInjection;
-using Pubs.Application.Titles;
 
 
 namespace Pubs.Application
@@ -14,6 +16,8 @@ namespace Pubs.Application
         {
             services.AddScoped<GetTitlesUseCase>();
             services.AddScoped<GetTitleDetailsUseCase>();
+            services.AddScoped<GetTitleAuthorsUseCase>();
+            services.AddScoped<GetTitleSalesUseCase>();
             return services;
         }
     }

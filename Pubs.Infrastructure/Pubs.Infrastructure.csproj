@@ -7,12 +7,15 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <None Remove="Sql\itles_GetById.sql" />
+    <None Remove="Sql\Authors_GetByTitleId.sql" />
+    <None Remove="Sql\Sales_GetByTitleId.sql" />
     <None Remove="Sql\Titles_GetAll.sql" />
   </ItemGroup>
 
   <ItemGroup>
-    <EmbeddedResource Include="Sql\itles_GetById.sql" />
+    <EmbeddedResource Include="Sql\Authors_GetByTitleId.sql" />
+    <EmbeddedResource Include="Sql\Sales_GetByTitleId.sql" />
+    <EmbeddedResource Include="Sql\Titles_GetById.sql" />
     <EmbeddedResource Include="Sql\Titles_GetAll.sql" />
   </ItemGroup>
 
